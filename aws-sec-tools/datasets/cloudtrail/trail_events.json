@@ -1,0 +1,119 @@
+[
+    {
+        "eventVersion": "1.08",
+        "userIdentity": {
+            "type": "IAMUser",
+            "principalId": "AIDAJ45Q7YFFAREXAMPLE",
+            "arn": "arn:aws:iam::123456789012:user/Alice",
+            "accountId": "123456789012",
+            "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "userName": "Alice"
+        },
+        "eventTime": "2023-01-01T12:00:00Z",
+        "eventSource": "signin.amazonaws.com",
+        "eventName": "ConsoleLogin",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "203.0.113.0",
+        "userAgent": "Mozilla/5.0",
+        "requestParameters": null,
+        "responseElements": {
+            "ConsoleLogin": "Success"
+        },
+        "additionalEventData": {
+            "LoginTo": "https://console.aws.amazon.com/console/home?region=us-east-1",
+            "MobileVersion": "No",
+            "MFAUsed": "No"
+        },
+        "eventID": "c6a51d91-3b69-4560-a2ac-57f920f65751",
+        "eventType": "AwsConsoleSignIn"
+    },
+    {
+        "eventVersion": "1.08",
+        "userIdentity": {
+            "type": "Root",
+            "principalId": "123456789012",
+            "arn": "arn:aws:iam::123456789012:root",
+            "accountId": "123456789012",
+            "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+            "userName": "root"
+        },
+        "eventTime": "2023-01-01T12:05:00Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "DeleteBucket",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "198.51.100.0",
+        "userAgent": "aws-cli/1.18.63 Python/3.6.9 Linux/4.15.0-1065-aws botocore/1.16.19",
+        "requestParameters": {
+            "bucketName": "important-backups"
+        },
+        "responseElements": null,
+        "additionalEventData": {
+            "SignatureVersion": "SigV4",
+            "CipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+            "bytesTransferredIn": 0,
+            "AuthenticationMethod": "AuthHeader",
+            "x-amz-id-2": "EXAMPLE123/5678abcdefgh",
+            "bytesTransferredOut": 0
+        },
+        "requestID": "C3DEXAMPLET3XAMPLE",
+        "eventID": "d1234567-89ab-cdef-0123-456789abcdef",
+        "readOnly": false,
+        "resources": [
+            {
+                "accountId": "123456789012",
+                "type": "AWS::S3::Bucket",
+                "ARN": "arn:aws:s3:::important-backups"
+            }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "123456789012",
+        "eventCategory": "Management"
+    },
+    {
+        "eventVersion": "1.08",
+        "userIdentity": {
+            "type": "IAMUser",
+            "principalId": "AIDAJ45Q7YFFAREXAMPLE",
+            "arn": "arn:aws:iam::123456789012:user/Bob",
+            "accountId": "123456789012",
+            "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "userName": "Bob"
+        },
+        "eventTime": "2023-01-01T12:10:00Z",
+        "eventSource": "sts.amazonaws.com",
+        "eventName": "AssumeRole",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "192.0.2.0",
+        "userAgent": "Boto3/1.17.65 Python/3.8.10 Linux/5.4.0-1036-aws botocore/1.20.65",
+        "requestParameters": {
+            "roleArn": "arn:aws:iam::123456789012:role/AdminRole",
+            "roleSessionName": "BobSession"
+        },
+        "responseElements": {
+            "credentials": {
+                "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+                "sessionToken": "IQoJb3JpZ2luX2VjEwcZ............",
+                "expiration": "Jan 01, 2023 1:10:00 PM"
+            },
+            "assumedRoleUser": {
+                "assumedRoleId": "AROAJI45Q7YFFAREXAMPLE:BobSession",
+                "arn": "arn:aws:sts::123456789012:assumed-role/AdminRole/BobSession"
+            }
+        },
+        "requestID": "12345678-1234-1234-1234-123456789012",
+        "eventID": "e1234567-89ab-cdef-0123-456789abcdef",
+        "readOnly": true,
+        "resources": [
+            {
+                "accountId": "123456789012",
+                "type": "AWS::IAM::Role",
+                "ARN": "arn:aws:iam::123456789012:role/AdminRole"
+            }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "123456789012",
+        "eventCategory": "Management"
+    }
+]

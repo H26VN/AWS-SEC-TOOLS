@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iam_rules"
+version = "0.1.0"
+description = "IAM Rules & Reporting package"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+iam-rules = "iam_rules.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iam_rules"]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trail_detections"
+version = "0.1.0"
+description = "CloudTrail Detections package"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+trail-detections = "trail_detections.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trail_detections"]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I"]
+# E: pycodestyle errors, F: Pyflakes, I: isort
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

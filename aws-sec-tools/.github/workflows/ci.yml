@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: '1.21'
+        cache-dependency-path: |
+          go/iam-audit/go.sum
+          go/trail-normalize/go.sum
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install ruff pytest
+
+    - name: Install Python Packages (Editable)
+      run: |
+        pip install -e py/iam_rules
+        pip install -e py/trail_detections
+
+    - name: Run Lint
+      run: make lint
+
+    - name: Run Tests
+      run: make test
+
+    - name: Run Demo
+      run: make demo
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: security-reports
+        path: out/

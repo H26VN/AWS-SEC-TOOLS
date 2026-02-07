@@ -1,0 +1,33 @@
+{
+    "Records": [
+        {
+            "eventVersion": "1.08",
+            "userIdentity": {
+                "type": "IAMUser",
+                "principalId": "AIDAJ45Q7YFFAREXAMPLE",
+                "arn": "arn:aws:iam::123456789012:user/Alice",
+                "accountId": "123456789012",
+                "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+                "userName": "Alice"
+            },
+            "eventTime": "2023-01-01T12:00:00Z",
+            "eventSource": "signin.amazonaws.com",
+            "eventName": "ConsoleLogin",
+            "awsRegion": "us-east-1",
+            "sourceIPAddress": "203.0.113.0",
+            "userAgent": "Mozilla/5.0",
+            "requestParameters": null,
+            "responseElements": {
+                "ConsoleLogin": "Success"
+            },
+            "additionalEventData": {
+                "LoginTo": "https://console.aws.amazon.com/console/home?region=us-east-1",
+                "MobileVersion": "No",
+                "MFAUsed": "No"
+            },
+            "eventID": "c6a51d91-3b69-4560-a2ac-57f920f65751",
+            "eventType": "AwsConsoleSignIn",
+            "recipientAccountId": "123456789012"
+        }
+    ]
+}

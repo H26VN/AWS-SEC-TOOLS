@@ -1,0 +1,31 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DangerousWildcard",
+            "Effect": "Allow",
+            "Action": "iam:*",
+            "Resource": "*"
+        },
+        {
+            "Sid": "AllowAllPrincipal",
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "sts:AssumeRole"
+        },
+        {
+            "Sid": "AllowAllPrincipalObject",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "*"
+            },
+            "Action": "s3:GetObject"
+        },
+        {
+            "Sid": "MissingMFA",
+            "Effect": "Allow",
+            "Action": "iam:CreateUser",
+            "Resource": "*"
+        }
+    ]
+}
